@@ -25,16 +25,16 @@ const FINANCE_TREND_DATA = [
 ];
 
 const ECOMMERCE_STATE_DATA = [
-  { state: "AL", latePct: 23.9, fill: "#F07862" },
-  { state: "MA", latePct: 19.7, fill: "#F07862" },
-  { state: "PI", latePct: 16.0, fill: "#E4AA53" },
-  { state: "RJ", latePct: 13.5, fill: "#5D938B" },
+  { state: "AL", latePct: 23.9, fill: "#F58AB6" },
+  { state: "MA", latePct: 19.7, fill: "#F58AB6" },
+  { state: "PI", latePct: 16.0, fill: "#E8BA7A" },
+  { state: "RJ", latePct: 13.5, fill: "#4FD8E8" },
   { state: "SP", latePct: 5.9, fill: "#171B2B" },
 ];
 
 const RETAIL_CANCEL_DATA = [
-  { label: "Headline (incl. 2 bulk reversals)", rate: 3.65, amountK: 716.4, fill: "#F07862" },
-  { label: "Adjusted (excl. 12–16 min reversals)", rate: 2.43, amountK: 470.8, fill: "#5D938B" },
+  { label: "Headline (incl. 2 bulk reversals)", rate: 3.65, amountK: 716.4, fill: "#F58AB6" },
+  { label: "Adjusted (excl. 12–16 min reversals)", rate: 2.43, amountK: 470.8, fill: "#4FD8E8" },
 ];
 
 const HOSPITAL_CAPACITY_DATA = [
@@ -61,17 +61,17 @@ export function ProjectChart({ config }: { config: ProjectChartConfig }) {
         {config.type === "finance-trend" && (
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={FINANCE_TREND_DATA} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
-              <CartesianGrid stroke="#E5E4DF" strokeDasharray="3 3" vertical={false} />
+              <CartesianGrid stroke="#1B2640" strokeDasharray="3 3" vertical={false} />
               <XAxis
                 dataKey="year"
-                tick={{ fill: "#4B5063", fontSize: 12 }}
+                tick={{ fill: "#8B96B1", fontSize: 12 }}
                 axisLine={{ stroke: "#D2D0C8" }}
                 tickLine={false}
               />
               <YAxis
                 yAxisId="left"
                 tickFormatter={(v) => `₹${Math.round(v / 1000)}k`}
-                tick={{ fill: "#4B5063", fontSize: 12 }}
+                tick={{ fill: "#8B96B1", fontSize: 12 }}
                 axisLine={false}
                 tickLine={false}
                 width={52}
@@ -80,15 +80,15 @@ export function ProjectChart({ config }: { config: ProjectChartConfig }) {
                 yAxisId="right"
                 orientation="right"
                 tickFormatter={(v) => `₹${Math.round(v / 1000)}k`}
-                tick={{ fill: "#3657E8", fontSize: 12 }}
+                tick={{ fill: "#8AA0FF", fontSize: 12 }}
                 axisLine={false}
                 tickLine={false}
                 width={52}
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#FDFCF8",
-                  border: "1px solid #D2D0C8",
+                  backgroundColor: "#0B1226",
+                  border: "1px solid #2B3A5E",
                   borderRadius: "10px",
                   fontSize: "12px",
                 }}
@@ -97,12 +97,12 @@ export function ProjectChart({ config }: { config: ProjectChartConfig }) {
                   name,
                 ]}
               />
-              <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
+              <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px", color: "#A9B4CF" }} />
               <Bar
                 yAxisId="left"
                 dataKey="revenue"
                 name="Revenue (₹ Cr)"
-                fill="#171B2B"
+                fill="#8AA0FF"
                 radius={[6, 6, 0, 0]}
                 maxBarSize={48}
               />
@@ -111,9 +111,9 @@ export function ProjectChart({ config }: { config: ProjectChartConfig }) {
                 type="monotone"
                 dataKey="ocf"
                 name="Operating Cash Flow (₹ Cr)"
-                stroke="#F07862"
+                stroke="#F58AB6"
                 strokeWidth={3}
-                dot={{ r: 5, fill: "#F07862", stroke: "#FDFCF8", strokeWidth: 2 }}
+                dot={{ r: 5, fill: "#F58AB6", stroke: "#FDFCF8", strokeWidth: 2 }}
               />
             </ComposedChart>
           </ResponsiveContainer>
@@ -122,16 +122,16 @@ export function ProjectChart({ config }: { config: ProjectChartConfig }) {
         {config.type === "ecommerce-reviews" && (
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={ECOMMERCE_STATE_DATA} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
-              <CartesianGrid stroke="#E5E4DF" strokeDasharray="3 3" vertical={false} />
+              <CartesianGrid stroke="#1B2640" strokeDasharray="3 3" vertical={false} />
               <XAxis
                 dataKey="state"
-                tick={{ fill: "#171B2B", fontSize: 12, fontWeight: 600 }}
+                tick={{ fill: "#8B96B1", fontSize: 12, fontWeight: 600 }}
                 axisLine={{ stroke: "#D2D0C8" }}
                 tickLine={false}
               />
               <YAxis
                 tickFormatter={(v) => `${v}%`}
-                tick={{ fill: "#4B5063", fontSize: 12 }}
+                tick={{ fill: "#8B96B1", fontSize: 12 }}
                 axisLine={false}
                 tickLine={false}
                 width={44}
@@ -139,8 +139,8 @@ export function ProjectChart({ config }: { config: ProjectChartConfig }) {
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#FDFCF8",
-                  border: "1px solid #D2D0C8",
+                  backgroundColor: "#0B1226",
+                  border: "1px solid #2B3A5E",
                   borderRadius: "10px",
                   fontSize: "12px",
                 }}
@@ -162,11 +162,11 @@ export function ProjectChart({ config }: { config: ProjectChartConfig }) {
               layout="vertical"
               margin={{ top: 12, right: 24, left: 12, bottom: 12 }}
             >
-              <CartesianGrid stroke="#E5E4DF" strokeDasharray="3 3" horizontal={false} />
+              <CartesianGrid stroke="#1B2640" strokeDasharray="3 3" horizontal={false} />
               <XAxis
                 type="number"
                 tickFormatter={(v) => `${v}%`}
-                tick={{ fill: "#4B5063", fontSize: 12 }}
+                tick={{ fill: "#8B96B1", fontSize: 12 }}
                 axisLine={{ stroke: "#D2D0C8" }}
                 tickLine={false}
                 domain={[0, 4.5]}
@@ -175,14 +175,14 @@ export function ProjectChart({ config }: { config: ProjectChartConfig }) {
                 type="category"
                 dataKey="label"
                 width={150}
-                tick={{ fill: "#171B2B", fontSize: 11.5 }}
+                tick={{ fill: "#8B96B1", fontSize: 11.5 }}
                 axisLine={false}
                 tickLine={false}
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#FDFCF8",
-                  border: "1px solid #D2D0C8",
+                  backgroundColor: "#0B1226",
+                  border: "1px solid #2B3A5E",
                   borderRadius: "10px",
                   fontSize: "12px",
                 }}
@@ -203,16 +203,16 @@ export function ProjectChart({ config }: { config: ProjectChartConfig }) {
         {config.type === "hospital-capacity" && (
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={HOSPITAL_CAPACITY_DATA} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
-              <CartesianGrid stroke="#E5E4DF" strokeDasharray="3 3" vertical={false} />
+              <CartesianGrid stroke="#1B2640" strokeDasharray="3 3" vertical={false} />
               <XAxis
                 dataKey="capacity"
-                tick={{ fill: "#171B2B", fontSize: 12 }}
+                tick={{ fill: "#8B96B1", fontSize: 12 }}
                 axisLine={{ stroke: "#D2D0C8" }}
                 tickLine={false}
               />
               <YAxis
                 tickFormatter={(v) => `${v}%`}
-                tick={{ fill: "#4B5063", fontSize: 12 }}
+                tick={{ fill: "#8B96B1", fontSize: 12 }}
                 axisLine={false}
                 tickLine={false}
                 width={44}
@@ -220,18 +220,18 @@ export function ProjectChart({ config }: { config: ProjectChartConfig }) {
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#FDFCF8",
-                  border: "1px solid #D2D0C8",
+                  backgroundColor: "#0B1226",
+                  border: "1px solid #2B3A5E",
                   borderRadius: "10px",
                   fontSize: "12px",
                 }}
                 formatter={(value: number, name: string) => [`${value}%`, name]}
               />
-              <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
+              <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px", color: "#A9B4CF" }} />
               <Bar
                 dataKey="recall"
                 name="Prioritized Queue Recall (%)"
-                fill="#5D938B"
+                fill="#4FD8E8"
                 radius={[6, 6, 0, 0]}
                 maxBarSize={52}
               />
@@ -239,10 +239,10 @@ export function ProjectChart({ config }: { config: ProjectChartConfig }) {
                 type="monotone"
                 dataKey="random"
                 name="Random Calling Baseline (%)"
-                stroke="#171B2B"
+                stroke="#8AA0FF"
                 strokeDasharray="5 5"
                 strokeWidth={2}
-                dot={{ r: 4, fill: "#171B2B" }}
+                dot={{ r: 4, fill: "#8AA0FF" }}
               />
             </ComposedChart>
           </ResponsiveContainer>

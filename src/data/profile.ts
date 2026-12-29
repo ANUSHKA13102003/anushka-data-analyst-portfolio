@@ -28,9 +28,8 @@ export const PROFILE = {
   about: {
     headline: "Curious about the numbers. Focused on the decisions behind them.",
     paragraphs: [
-      "I'm Anushka, a final-year B.Tech Computer Science and Engineering (Data Science) student at IILM University, Greater Noida. What drew me to analytics isn't making dashboards look busy — it's the moment a headline metric doesn't quite add up, and you trace it back through the SQL joins, filter context, or raw records until the real story shows up.",
-      "Across my projects, I've caught a Power BI DAX measure inflating FY25 revenue growth from 1.98% to 360.56%, separated two bulk orders reversed within minutes that skewed a retail cancellation rate from 2.43% to 3.65%, and pre-aggregated e-commerce tables at order grain so payment and review joins wouldn't multiply revenue.",
-      "Before recommending an action, I check how a metric is defined, reconcile it across tools (SQL, Python, and DAX), and document what the data cannot tell us. I'm looking for an entry-level Data Analyst, BI Analyst, or Reporting Analyst role where careful investigation helps teams make better decisions.",
+      "I'm Anushka, a final-year B.Tech Computer Science and Engineering (Data Science) student at IILM University, Greater Noida. I like the moment a metric doesn't add up — then tracing it through SQL, Python and Power BI until the real story shows.",
+      "Across my projects I've caught a Power BI measure inflating FY25 revenue growth from 1.98% to 360.56%, isolated two bulk orders skewing a retail cancellation rate from 2.43% to 3.65%, and fixed an e-commerce join that multiplied revenue. I'm looking for an entry-level Data Analyst role where careful investigation helps teams make better decisions.",
     ],
   },
   proofMetrics: [
@@ -182,8 +181,8 @@ export const PROFILE = {
     detail: "Top 42 of 5,000+ participants in a district-level letter-writing competition.",
   },
   contact: {
-    headline: "Have a business question hidden in your data? Let's investigate.",
-    copy: "I'm looking for an entry-level opportunity where I can apply analytical thinking, SQL, Python and business intelligence to real business problems.",
+    headline: "Let's talk data.",
+    copy: "Open to entry-level Data Analyst and Business Intelligence roles. Based in Greater Noida, India.",
     targetRoles: [
       "Entry-Level Data Analyst",
       "Junior Data Analyst",

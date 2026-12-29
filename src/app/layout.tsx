@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AskAnushka } from "@/components/AskAnushka";
 import { MotionProvider } from "@/components/MotionWrapper";
+import { SiteBackground } from "@/components/SiteBackground";
 import { PROFILE } from "@/data/profile";
 
 const playfair = Playfair_Display({
@@ -69,6 +70,7 @@ export default function RootLayout({
       className={`${playfair.variable} ${spaceGrotesk.variable} ${dmSans.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-ivory font-sans text-ink antialiased">
+        <SiteBackground />
         <MotionProvider>
           <a
             href="#main-content"

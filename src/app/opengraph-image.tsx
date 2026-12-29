@@ -14,9 +14,9 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#F8F7F2",
+          backgroundColor: "#050816",
           padding: "64px 72px",
-          borderTop: "12px solid #3657E8",
+          borderTop: "12px solid #818CF8",
           fontFamily: "sans-serif",
         }}
       >
@@ -29,7 +29,7 @@ export default async function Image() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <span style={{ fontSize: 30, fontWeight: 700, color: "#171B2B" }}>
+            <span style={{ fontSize: 30, fontWeight: 700, color: "#E9EEFB" }}>
               Anushka
             </span>
             <div
@@ -37,7 +37,7 @@ export default async function Image() {
                 width: 10,
                 height: 10,
                 borderRadius: "999px",
-                backgroundColor: "#3657E8",
+                backgroundColor: "#818CF8",
                 display: "flex",
               }}
             />
@@ -48,7 +48,7 @@ export default async function Image() {
               fontSize: 16,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "#4B5063",
+              color: "#A9B4CF",
               fontWeight: 600,
             }}
           >
@@ -72,18 +72,18 @@ export default async function Image() {
               fontSize: 68,
               fontWeight: 700,
               lineHeight: 1.08,
-              color: "#171B2B",
+              color: "#E9EEFB",
               letterSpacing: "-0.02em",
             }}
           >
             <span>I check the number before you&nbsp;</span>
-            <span style={{ color: "#3657E8", fontStyle: "italic" }}>trust it.</span>
+            <span style={{ color: "#818CF8", fontStyle: "italic" }}>trust it.</span>
           </div>
           <div
             style={{
               display: "flex",
               fontSize: 25,
-              color: "#4B5063",
+              color: "#A9B4CF",
               lineHeight: 1.4,
             }}
           >
@@ -103,7 +103,7 @@ export default async function Image() {
         >
           <div style={{ display: "flex", gap: "48px", alignItems: "flex-start" }}>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: 32, fontWeight: 700, color: "#171B2B" }}>
+              <span style={{ fontSize: 32, fontWeight: 700, color: "#E9EEFB" }}>
                 99,441
               </span>
               <span style={{ fontSize: 15, color: "#6E7385" }}>
@@ -111,7 +111,7 @@ export default async function Image() {
               </span>
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: 32, fontWeight: 700, color: "#171B2B" }}>
+              <span style={{ fontSize: 32, fontWeight: 700, color: "#E9EEFB" }}>
                 831
               </span>
               <span style={{ fontSize: 15, color: "#6E7385" }}>
@@ -119,7 +119,7 @@ export default async function Image() {
               </span>
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: 32, fontWeight: 700, color: "#3657E8" }}>
+              <span style={{ fontSize: 32, fontWeight: 700, color: "#818CF8" }}>
                 360.56% → 1.98%
               </span>
               <span style={{ fontSize: 15, color: "#6E7385" }}>
@@ -127,7 +127,7 @@ export default async function Image() {
               </span>
             </div>
           </div>
-          <div style={{ display: "flex", fontSize: 16, color: "#4B5063" }}>
+          <div style={{ display: "flex", fontSize: 16, color: "#A9B4CF" }}>
             Greater Noida, India
           </div>
         </div>

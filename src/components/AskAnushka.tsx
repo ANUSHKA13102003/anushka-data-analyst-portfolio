@@ -136,9 +136,9 @@ export function AskAnushka() {
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open Ask Anushka portfolio assistant"
-            className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-ink px-4 py-3 text-ivory shadow-editorial transition-colors hover:bg-cobalt sm:bottom-6 sm:right-6"
+            className="gradient-button fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full px-4 py-3 text-white shadow-glow transition-all sm:bottom-6 sm:right-6"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-cobalt text-white">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15 text-white">
               <MessageSquareText className="h-3.5 w-3.5" />
             </span>
             <span className="font-display text-xs font-semibold uppercase tracking-[0.08em]">
@@ -158,7 +158,7 @@ export function AskAnushka() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setOpen(false)}
-              className="fixed inset-0 z-40 bg-ink/35 backdrop-blur-[2px] sm:hidden"
+              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-[2px] sm:hidden"
               aria-hidden="true"
             />
             <motion.aside
@@ -169,10 +169,10 @@ export function AskAnushka() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 18, scale: 0.97 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed bottom-0 right-0 z-50 flex h-[86vh] w-full flex-col overflow-hidden rounded-t-2xl border border-line-strong bg-paper shadow-2xl sm:bottom-6 sm:right-6 sm:h-[600px] sm:max-h-[82vh] sm:w-[410px] sm:rounded-2xl"
+              className="glass fixed bottom-0 right-0 z-50 flex h-[86vh] w-full flex-col overflow-hidden rounded-t-2xl border border-line-strong shadow-2xl sm:bottom-6 sm:right-6 sm:h-[600px] sm:max-h-[82vh] sm:w-[410px] sm:rounded-2xl"
             >
               {/* Header */}
-              <div className="flex items-start justify-between border-b border-line bg-ink px-5 py-4 text-ivory">
+              <div className="flex items-start justify-between border-b border-line bg-paper/80 px-5 py-4 text-ink">
                 <div>
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-amber" />
@@ -180,7 +180,7 @@ export function AskAnushka() {
                       Ask Anushka
                     </h2>
                   </div>
-                  <p className="mt-1 text-[11px] leading-snug text-ivory/70">
+                  <p className="mt-1 text-[11px] leading-snug text-ink-soft">
                     Deterministic client-side assistant · No API key or LLM guesses
                   </p>
                 </div>
@@ -190,7 +190,7 @@ export function AskAnushka() {
                     onClick={handleClear}
                     aria-label="Clear conversation"
                     title="Clear chat"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-ivory/15 text-ivory/75 transition-colors hover:border-ivory hover:text-white"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-line-strong text-ink-muted transition-colors hover:border-cobalt hover:text-ink"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                   </button>
@@ -198,7 +198,7 @@ export function AskAnushka() {
                     type="button"
                     onClick={() => setOpen(false)}
                     aria-label="Close Ask Anushka assistant"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-ivory/15 text-ivory/75 transition-colors hover:border-ivory hover:text-white"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-line-strong text-ink-muted transition-colors hover:border-cobalt hover:text-ink"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -231,7 +231,7 @@ export function AskAnushka() {
                     <div
                       className={`max-w-[90%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                         msg.role === "user"
-                          ? "rounded-br-sm bg-cobalt text-white"
+                          ? "rounded-br-sm bg-cobalt/25 text-ink"
                           : "rounded-bl-sm border border-line bg-ivory text-ink"
                       }`}
                     >
@@ -314,7 +314,7 @@ export function AskAnushka() {
                 <button
                   type="submit"
                   aria-label="Send question"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-ivory transition-colors hover:bg-cobalt"
+                  className="gradient-button flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white"
                 >
                   <Send className="h-4 w-4" />
                 </button>

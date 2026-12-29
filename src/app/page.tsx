@@ -1,13 +1,10 @@
 import { HeroSection } from "@/components/HeroSection";
 import { ProofMetricsBand } from "@/components/ProofMetricsBand";
-import {
-  AboutSection,
-  AdditionalProjectsSection,
-  AnalyticalApproachSection,
-  ExperienceSection,
-  SkillsSection,
-} from "@/components/EditorialSections";
+import { AboutSection } from "@/components/AboutSection";
+import { SkillsSection } from "@/components/SkillsSection";
 import { FeaturedProjectsSection } from "@/components/FeaturedProjectsSection";
+import { ExperienceSection } from "@/components/ExperienceSection";
+import { CredentialsSection } from "@/components/CredentialsSection";
 import { ContactSection } from "@/components/ContactSection";
 
 export default function HomePage() {
@@ -16,11 +13,10 @@ export default function HomePage() {
       <HeroSection />
       <ProofMetricsBand />
       <AboutSection />
-      <AnalyticalApproachSection />
       <SkillsSection />
       <FeaturedProjectsSection />
-      <AdditionalProjectsSection />
       <ExperienceSection />
+      <CredentialsSection />
       <ContactSection />
     </>
   );
