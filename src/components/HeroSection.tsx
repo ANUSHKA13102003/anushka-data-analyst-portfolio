@@ -83,21 +83,6 @@ export function HeroSection() {
             </a>
           </div>
 
-          {/* Mobile proof strip */}
-          <div className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl border border-line bg-paper/70 px-3.5 py-2.5 font-sans text-[11px] text-ink-muted lg:hidden">
-            <span>
-              <strong className="font-semibold text-ink">99,441</strong> orders analysed
-            </span>
-            <span className="text-line-strong">|</span>
-            <span>
-              <strong className="font-semibold text-ink">831</strong> at-risk customers
-            </span>
-            <span className="text-line-strong">|</span>
-            <span>
-              <strong className="font-semibold text-ink">360.56% → 1.98%</strong> Finance360 fix
-            </span>
-          </div>
-
           {/* Social chips */}
           <div className="mt-6 flex flex-wrap items-center gap-2">
             <a
@@ -144,7 +129,7 @@ export function HeroSection() {
               aria-hidden="true"
               className="absolute -inset-6 rounded-[2.6rem] bg-[radial-gradient(circle_at_30%_20%,rgba(103,232,249,0.25),transparent_55%),radial-gradient(circle_at_75%_85%,rgba(168,85,247,0.3),transparent_55%)] blur-2xl"
             />
-            <div className="gradient-border relative rounded-[2rem] p-2 shadow-glow">
+            <div className="gradient-border float-slow relative rounded-[2rem] p-2 shadow-glow">
               <div className="relative overflow-hidden rounded-[1.6rem] bg-paper">
                 <img
                   src={PROFILE.portraitUrl}
@@ -155,34 +140,9 @@ export function HeroSection() {
                   decoding="async"
                   className="aspect-[4/4.3] w-full object-cover object-top"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050816] via-[#050816]/55 to-transparent px-5 pb-5 pt-16">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
-                    B.Tech CSE (Data Science) · 2027
-                  </p>
-                  <p className="mt-1 font-display text-xl font-semibold text-ink">
-                    Anushka
-                  </p>
-                </div>
               </div>
             </div>
 
-            {/* Floating proof chips */}
-            <div className="float-chip glass absolute -left-4 top-6 hidden rounded-xl px-3.5 py-2.5 sm:block lg:-left-10">
-              <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-ink-soft">
-                Finance360 audit
-              </p>
-              <p className="mt-0.5 font-display text-sm font-semibold text-ink">
-                360.56% <span className="text-gradient">→ 1.98%</span>
-              </p>
-            </div>
-            <div className="float-chip-delayed glass absolute -right-3 bottom-24 hidden rounded-xl px-3.5 py-2.5 sm:block lg:-right-8">
-              <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-ink-soft">
-                Verified cohort
-              </p>
-              <p className="mt-0.5 font-display text-sm font-semibold text-ink">
-                99,441 <span className="text-ink-muted">orders</span>
-              </p>
-            </div>
           </div>
         </div>
       </div>

@@ -359,6 +359,358 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     ],
     followUps: ["Walk me through Finance360.", "What is your strongest technical project?"],
   },
+  {
+    id: "who-is-anushka",
+    intent: "introduction and background summary",
+    keywords: [
+      "who is anushka",
+      "about anushka",
+      "tell me about yourself",
+      "tell me about anushka",
+      "introduce yourself",
+      "introduction",
+      "your background",
+      "background",
+      "who are you",
+      "summary",
+      "bio",
+      "profile summary",
+      "overview",
+    ],
+    synonyms: ["yourself", "about you", "pitch", "elevator pitch", "in short"],
+    answer:
+      "Anushka is an entry-level Data Analyst based in Greater Noida, India, and a final-year B.Tech Computer Science and Engineering (Data Science) student at IILM University (2023–2027, CGPA 8.00/10).",
+    bullets: [
+      "Core toolkit: SQL (PostgreSQL, MySQL, DuckDB, SQLite), Python (Pandas, NumPy, SciPy, Plotly), Power BI + DAX and Excel / Power Query.",
+      "Flagship work: Finance360 — reconciled 5 years of HUL financials and caught a 360.56% → 1.98% DAX filter-context error; also 99,441-order e-commerce analytics, retail win-back segmentation, an AI Citizen Assistant RAG capstone and a hospital readmission model.",
+      "Experience: Data Science Intern at YBI Foundation (May–July 2023). Certifications: IBM Data Science Professional Certificate and Deloitte Data Analytics Virtual Experience.",
+      "Currently open to entry-level Data Analyst, BI Analyst and Reporting Analyst roles.",
+    ],
+    links: [
+      { label: "About section", href: "/#about" },
+      { label: "Download Resume PDF", href: "/resume/Anushka_Data_Analyst_Resume.pdf", external: true },
+    ],
+    followUps: ["What projects have you built?", "What are your strongest skills?", "What role are you looking for?"],
+  },
+  {
+    id: "all-projects",
+    intent: "list all portfolio projects",
+    keywords: [
+      "all projects",
+      "projects",
+      "project list",
+      "list of projects",
+      "featured projects",
+      "show projects",
+      "what projects",
+      "your work",
+      "portfolio projects",
+      "case studies",
+      "which projects",
+      "tell me about your projects",
+    ],
+    synonyms: ["repositories", "repos", "portfolio work", "build", "built", "github projects"],
+    answer:
+      "Anushka's portfolio has five verified, repository-backed case studies — each with a full write-up, real screenshots, code excerpts and stated limitations.",
+    bullets: [
+      "01 Finance360 — HUL FY21–FY25 financial intelligence & working capital early-warning system (PostgreSQL, Python, Excel, Power BI / 66 DAX measures). Flagship.",
+      "02 E-Commerce Revenue & Retention Analytics — 99,441 Olist orders, join fan-out fixed, late deliveries 2.57★ vs 4.29★ (p < 0.0001).",
+      "03 Retail Customer Win-Back Analytics — RFM segmentation of 5,852 customers, 831 at-risk (£1.44M historical spend), cancellation audit 3.65% → 2.43%.",
+      "04 AI Citizen Assistant — team capstone: bilingual welfare-scheme finder + document intelligence (RAG with chunking, embeddings, ChromaDB/MiniLM locally, Gemini embeddings hosted, BM25 + RRF).",
+      "05 Hospital Readmission Risk Analytics — 99,343 eligible diabetic stays, 0.6644 ROC-AUC, 37.9% recall at top 20% calling capacity (educational prototype, not clinically validated).",
+    ],
+    links: [
+      { label: "Browse all projects", href: "/#work" },
+      { label: "GitHub profile", href: "https://github.com/ANUSHKA13102003", external: true },
+    ],
+    followUps: ["Walk me through Finance360.", "What is your strongest technical project?", "Explain the e-commerce join problem."],
+  },
+  {
+    id: "skills-tools",
+    intent: "skills and technology stack",
+    keywords: [
+      "skills",
+      "skill",
+      "tools",
+      "technologies",
+      "tech stack",
+      "sql",
+      "python",
+      "power bi",
+      "powerbi",
+      "excel",
+      "dax",
+      "tableau",
+      "pandas",
+      "numpy",
+      "duckdb",
+      "postgresql",
+      "mysql",
+      "sqlite",
+      "scipy",
+      "plotly",
+      "streamlit",
+      "flask",
+      "fastapi",
+      "pytest",
+    ],
+    synonyms: ["technical skills", "software", "stack", "proficiency", "expertise", "libraries", "tools used", "programming"],
+    answer:
+      "Anushka's core stack is SQL, Python and Power BI, used across five verifiable projects rather than listed as abstract skills.",
+    bullets: [
+      "SQL & databases: PostgreSQL, MySQL, DuckDB, SQLite — CTEs, LAG()/NTILE() window functions, join-grain pre-aggregation and top-N aggregations.",
+      "Python & analytics: Pandas, NumPy, SciPy hypothesis tests, Matplotlib/Seaborn/Plotly, exploratory analysis, pytest data-validation checks.",
+      "Business Intelligence: Power BI, DAX filter-context debugging, Excel + Power Query, Streamlit, Tableau, KPI reconciliation.",
+      "AI & workflow: RAG / hybrid retrieval (BM25 + embeddings), document OCR, PII redaction, Flask/FastAPI, n8n automation, Git & GitHub Actions CI.",
+    ],
+    links: [
+      { label: "Skills section", href: "/#skills" },
+      { label: "SQL 50 practice repo", href: "https://github.com/ANUSHKA13102003/sql-50-leetcode", external: true },
+    ],
+    followUps: ["What SQL problem did you solve?", "What is your strongest technical project?"],
+  },
+  {
+    id: "education",
+    intent: "education background",
+    keywords: [
+      "education",
+      "university",
+      "college",
+      "degree",
+      "btech",
+      "b.tech",
+      "cgpa",
+      "gpa",
+      "iilm",
+      "student",
+      "academic",
+      "graduation",
+      "expected",
+      "2027",
+      "course",
+    ],
+    synonyms: ["studying", "final year", "undergraduate", "qualification", "academics"],
+    answer:
+      "Anushka is pursuing a B.Tech in Computer Science and Engineering (Data Science) at IILM University, Greater Noida (August 2023 – August 2027 expected), with a current CGPA of 8.00 / 10.",
+    bullets: [
+      "Degree: B.Tech, Computer Science and Engineering (Data Science) — IILM University, Greater Noida.",
+      "Period: August 2023 – August 2027 (expected); CGPA 8.00 / 10.",
+      "All education details are taken directly from her verified resume.",
+    ],
+    links: [{ label: "Download Resume PDF", href: "/resume/Anushka_Data_Analyst_Resume.pdf", external: true }],
+    followUps: ["What internship experience do you have?", "What certifications do you hold?"],
+  },
+  {
+    id: "experience",
+    intent: "internship and work experience",
+    keywords: [
+      "experience",
+      "internship",
+      "intern",
+      "interned",
+      "ybi",
+      "foundation",
+      "work history",
+      "job history",
+      "worked at",
+    ],
+    synonyms: ["practical experience", "company", "remote", "responsibilities", "employment"],
+    answer:
+      "Anushka's work experience is a Data Science Internship at YBI Foundation (May–July 2023, remote).",
+    bullets: [
+      "Role: Data Science Intern — YBI Foundation (May 2023 – July 2023).",
+      "Identified patterns and data-quality issues across structured datasets through exploratory data analysis (EDA) in Python.",
+      "Supported data-driven decisions by preparing analytical reports and documenting repeatable data-processing workflows.",
+    ],
+    links: [{ label: "Experience section", href: "/#experience" }],
+    followUps: ["What is your education background?", "What certifications do you hold?", "What role are you looking for?"],
+  },
+  {
+    id: "certifications-achievements",
+    intent: "certifications and awards",
+    keywords: [
+      "certification",
+      "certifications",
+      "certificate",
+      "certificates",
+      "ibm",
+      "deloitte",
+      "forage",
+      "credential",
+      "credentials",
+      "achievement",
+      "achievements",
+      "award",
+      "akshar",
+      "bhushan",
+      "recognition",
+    ],
+    synonyms: ["courses", "certified", "honours", "honors", "prize", "competition"],
+    answer:
+      "Anushka holds two certifications and one verified award, all taken from her resume.",
+    bullets: [
+      "IBM Data Science Professional Certificate — IBM (Python, SQL, data analysis, visualization & applied data science foundations).",
+      "Deloitte Data Analytics Virtual Experience — Deloitte (Forage) (data analysis, forensic reasoning & structured business reporting).",
+      "Akshar Bhushan Award — Top 42 out of 5,000+ participants in a district-level letter-writing competition.",
+    ],
+    links: [
+      { label: "Certifications section", href: "/#certifications" },
+      { label: "Download Resume PDF", href: "/resume/Anushka_Data_Analyst_Resume.pdf", external: true },
+    ],
+    followUps: ["What education do you have?", "What internship experience do you have?"],
+  },
+  {
+    id: "contact-details",
+    intent: "contact information",
+    keywords: [
+      "contact",
+      "email",
+      "phone",
+      "phone number",
+      "contact number",
+      "reach",
+      "connect",
+      "where is anushka",
+      "location",
+      "city",
+      "based",
+      "address",
+    ],
+    synonyms: ["get in touch", "hire anushka", "call", "email address", "linkedin", "mobile"],
+    answer:
+      "You can reach Anushka directly by email or phone — she is based in Greater Noida, India.",
+    bullets: [
+      "Email: its.anushka869@gmail.com",
+      "Phone: +91-7497896940",
+      "LinkedIn: linkedin.com/in/anushka-data-analyst · GitHub: github.com/ANUSHKA13102003 · LeetCode: leetcode.com/u/optimizer86",
+    ],
+    links: [
+      { label: "Email Anushka", href: "mailto:its.anushka869@gmail.com", external: true },
+      { label: "LinkedIn Profile", href: "https://www.linkedin.com/in/anushka-data-analyst/", external: true },
+      { label: "Contact section", href: "/#contact" },
+    ],
+    followUps: ["Are you open to entry-level roles?", "Where can I download the resume?"],
+  },
+  {
+    id: "profiles-links",
+    intent: "github linkedin leetcode profiles",
+    keywords: [
+      "github",
+      "leetcode",
+      "linkedin",
+      "profile",
+      "profiles",
+      "links",
+      "socials",
+      "repo",
+      "repositories",
+      "code profile",
+    ],
+    synonyms: ["social", "coding profiles", "github profile", "github handle"],
+    answer:
+      "All of Anushka's public profiles are listed below — every project case study also links directly to its GitHub repository.",
+    bullets: [
+      "GitHub: github.com/ANUSHKA13102003 — portfolio source is in the anushka-data-analyst-portfolio repository.",
+      "LinkedIn: linkedin.com/in/anushka-data-analyst",
+      "LeetCode: leetcode.com/u/optimizer86 — SQL 50 practice solutions are on GitHub too.",
+    ],
+    links: [
+      { label: "GitHub", href: "https://github.com/ANUSHKA13102003", external: true },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/anushka-data-analyst/", external: true },
+      { label: "LeetCode", href: "https://leetcode.com/u/optimizer86/", external: true },
+    ],
+    followUps: ["What projects have you built?", "How can I contact you?"],
+  },
+  {
+    id: "why-hire",
+    intent: "strengths and fit",
+    keywords: [
+      "why should we hire",
+      "why hire",
+      "why you",
+      "strengths",
+      "strength",
+      "good fit",
+      "fit for",
+      "what makes you",
+      "differentiate",
+      "weakness",
+      "weaknesses",
+      "soft skills",
+      "communication",
+      "teamwork",
+    ],
+    synonyms: ["candidate", "value", "qualities", "recommendation", "stand out", "improve"],
+    answer:
+      "The case for hiring Anushka is evidence of careful verification rather than inflated claims — every number she presents is reconciled and every limitation is stated.",
+    bullets: [
+      "Proven root-cause debugging: caught a Power BI DAX filter-context error that reported FY25 revenue growth as 360.56% instead of the verified 1.98%, then re-checked it in SQL, Python and DAX.",
+      "Data-integrity care: prevented e-commerce join fan-out and separated same-day split carts from true repeat customers; documented what each dataset cannot show.",
+      "Clear communication: executive reports, STAR case studies with plain-English explanations, and an Akshar Bhushan Award (top 42 of 5,000+) for writing.",
+      "Honest about limits: she is a fresher — no full-time production experience yet — but internships, 5 end-to-end projects and reproducible pipelines show she is ready to contribute from day one.",
+    ],
+    links: [{ label: "See selected work", href: "/#work" }, { label: "Contact Anushka", href: "mailto:its.anushka869@gmail.com", external: true }],
+    followUps: ["What is your strongest technical project?", "What role are you looking for?"],
+  },
+  {
+    id: "interests-goals",
+    intent: "career interests and goals",
+    keywords: [
+      "interests",
+      "interest",
+      "career interests",
+      "career goals",
+      "goals",
+      "automation",
+      "workflow automation",
+      "data engineering",
+      "business intelligence",
+      "ai automation",
+      "aspiration",
+      "aspirations",
+      "what do you want",
+    ],
+    synonyms: ["focus areas", "passion", "goals", "direction", "target"],
+    answer:
+      "Anushka's primary goal is an entry-level Data Analyst role. Her secondary interests are Business Intelligence, junior Data Engineering and AI workflow automation.",
+    bullets: [
+      "Primary identity: Data Analyst (Fresher) — investigating business problems, validating data and turning complex datasets into reliable insights.",
+      "Secondary interests: Business Intelligence reporting and dashboards; junior data engineering and SQL pipelines; AI workflow automation with grounded retrieval.",
+      "Open to roles: Entry-Level Data Analyst, Junior Data Analyst, Business Intelligence Analyst, Reporting Analyst, Junior Business Analyst.",
+    ],
+    links: [{ label: "About section", href: "/#about" }],
+    followUps: ["What role are you looking for?", "What are your strongest skills?"],
+  },
+  {
+    id: "salary-start",
+    intent: "salary expectation and joining",
+    keywords: [
+      "salary",
+      "ctc",
+      "compensation",
+      "pay",
+      "package",
+      "expected salary",
+      "notice period",
+      "start date",
+      "joining",
+      "when can you join",
+      "relocate",
+      "relocation",
+    ],
+    synonyms: ["expected ctc", "availability to join", "joining date", "stipend"],
+    answer:
+      "Anushka has not published a fixed salary expectation or notice period — those are best discussed directly with her.",
+    bullets: [
+      "She is a fresher, currently open to entry-level Data Analyst and BI roles.",
+      "For compensation, joining date or relocation questions, email its.anushka869@gmail.com or call +91-7497896940.",
+    ],
+    links: [
+      { label: "Email Anushka", href: "mailto:its.anushka869@gmail.com", external: true },
+      { label: "Contact section", href: "/#contact" },
+    ],
+    followUps: ["What role are you looking for?", "Where can I download the resume?"],
+  },
 ];
 
 export interface AssistantResponse {
@@ -373,15 +725,53 @@ export function queryKnowledgeBase(
   input: string,
   currentProjectSlug?: string
 ): AssistantResponse {
-  const normalized = input.toLowerCase().replace(/[^\w\s.%₹£/-]/g, " ").trim();
+  const raw = input.toLowerCase().trim();
+  const normalized = raw.replace(/[^\w\s.%₹£/-]/g, " ").replace(/\s+/g, " ").trim();
+  const tokens = normalized.split(" ").filter(Boolean);
+
   if (!normalized) {
     return {
       entry: null,
       answer:
-        "Ask me about any project (Finance360, E-Commerce, Retail Win-Back, AI Citizen Assistant, Hospital Risk), a specific SQL/DAX problem, or my background and target roles.",
+        "Ask me about any project (Finance360, E-Commerce, Retail Win-Back, AI Citizen Assistant, Hospital Risk), a specific SQL/DAX problem, or Anushka's background, skills and target roles.",
       followUps: DEFAULT_SUGGESTED_QUESTIONS.slice(0, 4),
     };
   }
+
+  // Small talk
+  if (/^(hi|hello|hey|namaste|namaskar|good (morning|afternoon|evening))\b/.test(normalized)) {
+    return {
+      entry: null,
+      answer:
+        "Hello! I'm Ask Anushka — a portfolio guide backed by her verified projects and resume. What would you like to know?",
+      followUps: [
+        "Tell me about Anushka.",
+        "What projects have you built?",
+        "What are your strongest skills?",
+        "What role are you looking for?",
+      ],
+    };
+  }
+  if (/^(thanks|thank you|great|awesome|perfect|nice|cool)\b/.test(normalized) && tokens.length <= 5) {
+    return {
+      entry: null,
+      answer: "You're welcome — happy to dig into any project, skill or experience in more detail.",
+      followUps: DEFAULT_SUGGESTED_QUESTIONS.slice(0, 4),
+    };
+  }
+
+  const matchTerm = (term: string): boolean => {
+    if (term.length <= 3) {
+      return new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(normalized);
+    }
+    if (normalized.includes(term)) return true;
+    // Light stemming so "project" matches "projects", "skill" matches "skills".
+    return tokens.some(
+      (t) =>
+        t.length >= 3 &&
+        (term.startsWith(t) || t.startsWith(term) || `${t}s` === term || `${term}s` === t)
+    );
+  };
 
   let bestEntry: KnowledgeEntry | null = null;
   let bestScore = 0;
@@ -390,21 +780,13 @@ export function queryKnowledgeBase(
     let score = 0;
 
     for (const kw of entry.keywords) {
-      const matched =
-        kw.length <= 3
-          ? new RegExp(`\\b${kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(normalized)
-          : normalized.includes(kw);
-      if (matched) {
+      if (matchTerm(kw)) {
         score += kw.length > 6 ? 4 : 2.5;
       }
     }
 
     for (const syn of entry.synonyms) {
-      const matched =
-        syn.length <= 3
-          ? new RegExp(`\\b${syn.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(normalized)
-          : normalized.includes(syn);
-      if (matched) {
+      if (matchTerm(syn)) {
         score += 2;
       }
     }
@@ -437,10 +819,17 @@ export function queryKnowledgeBase(
     };
   }
 
+  // No strong match: give a useful overview instead of a dead end.
   return {
     entry: null,
     answer:
-      "I'm a deterministic client-side assistant backed strictly by Anushka's verified portfolio data, so I don't want to guess on that question. Try asking about Finance360, the 360.56% DAX bug, the Olist join issue, Retail RFM win-back, AI Citizen Assistant, or target roles.",
+      "I don't have that exact specific in Anushka's verified portfolio data, so I won't guess. Here is the short version — ask me about any project, skill, education, internship, certification or role to go deeper.",
+    bullets: [
+      "Entry-level Data Analyst (Fresher) based in Greater Noida, India — B.Tech CSE (Data Science), IILM University, 2027 expected, CGPA 8.00/10.",
+      "Core stack: SQL, Python, Power BI + DAX, Excel; applied AI includes RAG and document intelligence.",
+      "Flagship project: Finance360 — caught a 360.56% → 1.98% DAX reporting error across HUL FY21–FY25 financials.",
+      "For anything not covered here, reach Anushka directly: its.anushka869@gmail.com · +91-7497896940.",
+    ],
     links: [
       { label: "Explore Featured Projects", href: "/#work" },
       { label: "Email Anushka Directly", href: "mailto:its.anushka869@gmail.com", external: true },

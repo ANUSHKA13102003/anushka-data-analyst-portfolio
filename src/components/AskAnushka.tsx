@@ -39,6 +39,7 @@ export function AskAnushka() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
+  const [thinking, setThinking] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -109,8 +110,13 @@ export function AskAnushka() {
       links: response.links,
       followUps: response.followUps,
     };
-    setMessages((prev) => [...prev, userMsg, botMsg]);
+    setMessages((prev) => [...prev, userMsg]);
     setInput("");
+    setThinking(true);
+    window.setTimeout(() => {
+      setMessages((prev) => [...prev, botMsg]);
+      setThinking(false);
+    }, 380);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -169,7 +175,7 @@ export function AskAnushka() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 18, scale: 0.97 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="glass fixed bottom-0 right-0 z-50 flex h-[86vh] w-full flex-col overflow-hidden rounded-t-2xl border border-line-strong shadow-2xl sm:bottom-6 sm:right-6 sm:h-[600px] sm:max-h-[82vh] sm:w-[410px] sm:rounded-2xl"
+              className="glass fixed inset-0 z-50 flex h-[100dvh] w-full flex-col overflow-hidden sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[680px] sm:max-h-[86vh] sm:w-[460px] sm:rounded-2xl sm:border sm:border-line-strong sm:shadow-2xl"
             >
               {/* Header */}
               <div className="flex items-start justify-between border-b border-line bg-paper/80 px-5 py-4 text-ink">
@@ -229,10 +235,10 @@ export function AskAnushka() {
                     }`}
                   >
                     <div
-                      className={`max-w-[90%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                      className={`rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                         msg.role === "user"
-                          ? "rounded-br-sm bg-cobalt/25 text-ink"
-                          : "rounded-bl-sm border border-line bg-ivory text-ink"
+                          ? "max-w-[85%] rounded-br-sm bg-cobalt/25 text-ink"
+                          : "max-w-[95%] rounded-bl-sm border border-line bg-ivory text-ink"
                       }`}
                     >
                       <p>{msg.text}</p>
@@ -294,6 +300,13 @@ export function AskAnushka() {
                       )}
                   </div>
                 ))}
+                {thinking && (
+                  <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-line bg-ivory px-4 py-3">
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cobalt [animation-delay:-0.2s]" />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cobalt [animation-delay:-0.1s]" />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cobalt" />
+                  </div>
+                )}
                 <div ref={endRef} />
               </div>
 
@@ -307,7 +320,7 @@ export function AskAnushka() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about Finance360, SQL, DAX, roles..."
+                  placeholder="Ask about projects or background..."
                   aria-label="Ask a question about Anushka's portfolio"
                   className="flex-1 rounded-full border border-line-strong bg-ivory px-4 py-2 text-sm text-ink placeholder:text-ink-soft focus:border-cobalt focus:outline-none"
                 />

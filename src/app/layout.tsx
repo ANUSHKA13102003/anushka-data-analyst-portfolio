@@ -6,6 +6,8 @@ import { Footer } from "@/components/Footer";
 import { AskAnushka } from "@/components/AskAnushka";
 import { MotionProvider } from "@/components/MotionWrapper";
 import { SiteBackground } from "@/components/SiteBackground";
+import { CursorSpotlight } from "@/components/CursorSpotlight";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { PROFILE } from "@/data/profile";
 
 const playfair = Playfair_Display({
@@ -71,6 +73,8 @@ export default function RootLayout({
     >
       <body className="flex min-h-screen flex-col bg-ivory font-sans text-ink antialiased">
         <SiteBackground />
+        <CursorSpotlight />
+        <ScrollProgress />
         <MotionProvider>
           <a
             href="#main-content"

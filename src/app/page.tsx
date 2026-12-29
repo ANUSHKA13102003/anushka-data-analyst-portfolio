@@ -1,5 +1,4 @@
 import { HeroSection } from "@/components/HeroSection";
-import { ProofMetricsBand } from "@/components/ProofMetricsBand";
 import { AboutSection } from "@/components/AboutSection";
 import { SkillsSection } from "@/components/SkillsSection";
 import { FeaturedProjectsSection } from "@/components/FeaturedProjectsSection";
@@ -11,7 +10,6 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <ProofMetricsBand />
       <AboutSection />
       <SkillsSection />
       <FeaturedProjectsSection />

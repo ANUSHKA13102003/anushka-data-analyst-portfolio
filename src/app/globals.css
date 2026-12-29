@@ -143,6 +143,10 @@
   animation-delay: 2.4s;
 }
 
+.float-slow {
+  animation: floatChip 9s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -150,7 +154,8 @@
   .orb-drift,
   .orb-drift-reverse,
   .float-chip,
-  .float-chip-delayed {
+  .float-chip-delayed,
+  .float-slow {
     animation: none;
   }
 }
