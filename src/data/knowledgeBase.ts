@@ -233,7 +233,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     answer:
       "AI Citizen Assistant is a team capstone: a live bilingual (English / हिन्दी / Hinglish) Flask web app helping Indian citizens check welfare-scheme eligibility and inspect uploaded PDFs or phone photos with page citations.",
     bullets: [
-      "RAG pipeline: uploaded pages are PII-redacted, split into 1,200-character chunks (150 overlap) carrying filename/page metadata, embedded with all-MiniLM-L6-v2 into an in-memory ChromaDB collection, then retrieved with hybrid BM25 + vector search fused by RRF before Gemini Flash answers.",
+      "RAG pipeline: uploaded pages are PII-redacted, split into 1,200-character chunks (150 overlap) carrying filename/page metadata, then retrieved with hybrid BM25 + vector search fused by RRF before Gemini Flash answers. Hosted demo uses Gemini embeddings with BM25 fallback; the local setup uses all-MiniLM-L6-v2 in an in-memory ChromaDB collection.",
       "Deterministic layer: 35 HTTP-verified Central & Uttar Pradesh schemes in a rules engine, plus OCR extraction (PyMuPDF, pdfplumber, pytesseract) and automatic verified-data fallback when Gemini is unavailable.",
       "Team disclosure: built as a team capstone; the repository documents the shared application rather than a per-member split.",
       "Verified quality: 27/27 pytest tests passed, 23/23 official .gov.in links HTTP 200, and 40/40 grounded eval checks in both live and fallback modes.",

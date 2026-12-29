@@ -29,7 +29,7 @@ export function HeroSection() {
         className="pointer-events-none absolute -left-24 bottom-0 h-64 w-64 rounded-full border border-teal/20"
       />
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-12 pt-8 sm:px-8 sm:pb-14 sm:pt-10 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:pb-10 lg:pt-8">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-5 pb-8 pt-6 sm:px-8 sm:pb-14 sm:pt-10 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:pb-10 lg:pt-8">
         {/* Left Editorial Column */}
         <div className="lg:col-span-7">
           <motion.div
@@ -42,7 +42,7 @@ export function HeroSection() {
               {PROFILE.secondaryLabel}
             </span>
             <span className="hidden h-px w-8 bg-line-strong sm:inline-block" />
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-teal/35 bg-teal/[0.1] px-3 py-1 font-display text-[11px] font-semibold text-teal-deep">
+            <span className="hidden items-center gap-1.5 rounded-full border border-teal/35 bg-teal/[0.1] px-3 py-1 font-display text-[11px] font-semibold text-teal-deep sm:inline-flex">
               <span className="h-1.5 w-1.5 rounded-full bg-teal" />
               {PROFILE.availability}
             </span>
@@ -86,7 +86,7 @@ export function HeroSection() {
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-2 max-w-xl text-sm leading-relaxed text-ink-muted"
+            className="mt-2 hidden max-w-xl text-sm leading-relaxed text-ink-muted sm:block"
           >
             {PROFILE.hero.description}
           </motion.p>
@@ -96,11 +96,11 @@ export function HeroSection() {
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+            className="mt-5 flex items-center gap-2.5 sm:mt-6 sm:gap-3.5"
           >
             <Link
               href="#work"
-              className="group inline-flex items-center justify-center gap-3 rounded-full bg-ink px-7 py-3.5 font-display text-sm font-semibold text-ivory shadow-editorial transition-all hover:bg-cobalt"
+              className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-ink px-4 py-3 font-display text-[12.5px] font-semibold text-ivory shadow-editorial transition-all hover:bg-cobalt sm:flex-none sm:gap-3 sm:px-7 sm:py-3.5 sm:text-sm"
             >
               <span>Explore My Work</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -108,11 +108,25 @@ export function HeroSection() {
             <a
               href={PROFILE.resumeUrl}
               download="Anushka_Data_Analyst_Resume.pdf"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-line-strong bg-paper px-6 py-3.5 font-display text-sm font-semibold text-ink transition-all hover:border-ink"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-line-strong bg-paper px-4 py-3 font-display text-[12.5px] font-semibold text-ink transition-all hover:border-ink sm:flex-none sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-sm"
             >
               <span>Download Resume</span>
               <Download className="h-4 w-4" />
             </a>
+          </motion.div>
+
+          {/* Mobile proof strip — keeps the three verified numbers on the first screen */}
+          <motion.div
+            initial={false}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.32 }}
+            className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl bg-ink px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-[0.05em] text-ivory/85 lg:hidden"
+          >
+            <span><strong className="font-bold text-ivory">99,441</strong> orders analysed</span>
+            <span className="text-ivory/30">|</span>
+            <span><strong className="font-bold text-ivory">831</strong> at-risk customers</span>
+            <span className="text-ivory/30">|</span>
+            <span><strong className="font-bold text-ivory">360.56% → 1.98%</strong> Finance360 fix</span>
           </motion.div>
 
           {/* Socials + Location */}
@@ -120,7 +134,7 @@ export function HeroSection() {
             initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.36 }}
-            className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-4 text-sm text-ink-muted"
+            className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-3 text-sm text-ink-muted sm:mt-6 sm:gap-x-6 sm:gap-y-3 sm:pt-4"
           >
             <a
               href={PROFILE.links.linkedin}
@@ -149,7 +163,7 @@ export function HeroSection() {
               <Code2 className="h-3.5 w-3.5" />
               <span>LeetCode</span>
             </a>
-            <span className="inline-flex items-center gap-1 text-xs text-ink-soft sm:ml-auto">
+            <span className="hidden items-center gap-1 text-xs text-ink-soft sm:ml-auto sm:inline-flex">
               <MapPin className="h-3.5 w-3.5" />
               <span>{PROFILE.location}</span>
             </span>
@@ -178,7 +192,7 @@ export function HeroSection() {
               height={1254}
               fetchPriority="high"
               decoding="async"
-              className="aspect-[4/4.05] w-full object-cover object-top"
+              className="aspect-[4/3.35] w-full object-cover object-top sm:aspect-[4/4.05]"
             />
 
             {/* Subtle bottom gradient for caption legibility */}

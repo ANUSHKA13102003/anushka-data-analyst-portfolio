@@ -103,7 +103,7 @@ function DomainProofMiniVisual({ project }: { project: CaseStudy }) {
         Verified Retrieval Pipeline
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-ink">
-        {["PDF / OCR", "Chunk + ChromaDB", "BM25 + RRF", "Gemini / Fallback"].map(
+        {["PDF / OCR", "Chunk + Embed", "BM25 + RRF", "Gemini / Fallback"].map(
           (node, idx, arr) => (
             <span key={node} className="inline-flex items-center gap-1.5">
               <span className="rounded-md border border-amber/35 bg-paper px-2 py-1 font-mono text-[10.5px]">
