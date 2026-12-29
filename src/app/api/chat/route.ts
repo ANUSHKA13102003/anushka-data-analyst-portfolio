@@ -119,7 +119,12 @@ function parseOpenAIResponse(data: unknown): string {
   }
 }
 
-const GEMINI_MODELS_FALLBACK = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-2.5-flash"];
+const GEMINI_MODELS_FALLBACK = [
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-3.8-flash",
+  "gemini-4-hydrogen",
+];
 
 async function callGeminiInteractions(
   apiKey: string,
@@ -149,6 +154,7 @@ async function callGeminiInteractions(
           "Api-Revision": "2026-05-20",
         },
         body: JSON.stringify({ model, ...payload }),
+        signal: AbortSignal.timeout(25000),
       });
       if (res.ok) {
         const answer = parseInteractionText(await res.json());
@@ -156,8 +162,9 @@ async function callGeminiInteractions(
       } else {
         const errText = await res.text();
         console.error("Gemini Interactions API error", model, res.status, errText.slice(0, 400));
-        // Invalid / unauthorised key won't succeed on another model.
-        if (res.status === 400 || res.status === 401 || res.status === 403) break;
+        // Invalid / unauthorised key won't succeed on another model; model-level errors may.
+        if (res.status === 401 || res.status === 403) break;
+        if (res.status === 400 && /api key|API_KEY_INVALID/i.test(errText)) break;
       }
     } catch (err) {
       console.error("Gemini request failed", model, err);

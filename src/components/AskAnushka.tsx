@@ -31,7 +31,7 @@ interface ChatMessage {
 const INITIAL_MESSAGE: ChatMessage = {
   id: "welcome",
   role: "assistant",
-  text: "Hi, I'm Ask Anushka — a deterministic portfolio guide backed strictly by verified project repos and resume evidence. Ask about any case study, SQL join, DAX bug, or target role.",
+  text: "Hi, I'm Ask Anushka — Anushka's AI portfolio guide. Ask me anything about her background, projects, skills, education, experience or target roles.",
   followUps: DEFAULT_SUGGESTED_QUESTIONS.slice(0, 4),
 };
 
