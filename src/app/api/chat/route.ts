@@ -69,11 +69,42 @@ ${JSON.stringify(projects, null, 1)}
 If the user asks "which project should I look at first" or similar, recommend Finance360 as the flagship (DAX filter-context bug 360.56% → 1.98%, PostgreSQL + Python + Excel + Power BI), then tailor by their interest (SQL/customer analytics → Retail Win-Back or E-Commerce; AI → AI Citizen Assistant; predictive modelling → Hospital Readmission).`;
 }
 
-function parseGeminiResponse(data: unknown): string {
+function parseInteractionText(data: unknown): string {
   try {
-    const d = data as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+    const d = data as {
+      output_text?: string;
+      outputs?: { type?: string; text?: string; content?: { type?: string; text?: string }[] }[];
+      steps?: { type?: string; content?: { type?: string; text?: string }[] }[];
+      candidates?: { content?: { parts?: { text?: string }[] } }[];
+    };
+
+    if (typeof d?.output_text === "string" && d.output_text.trim()) {
+      return d.output_text.trim();
+    }
+
+    const collect = (arr?: { type?: string; text?: string; content?: { type?: string; text?: string }[] }[]) => {
+      if (!Array.isArray(arr)) return "";
+      const blocks = arr
+        .filter((b) => b?.type === "model_output" || b?.type === "text")
+        .flatMap((b) =>
+          Array.isArray(b.content)
+            ? b.content.filter((c) => c?.type === "text" && typeof c.text === "string").map((c) => c.text as string)
+            : typeof b.text === "string"
+            ? [b.text]
+            : []
+        );
+      return blocks.join("\n").trim();
+    };
+
+    const fromSteps = collect(d?.steps);
+    if (fromSteps) return fromSteps;
+
+    const fromOutputs = collect(d?.outputs);
+    if (fromOutputs) return fromOutputs;
+
     const parts = d?.candidates?.[0]?.content?.parts ?? [];
-    return parts.map((p) => p.text ?? "").join("").trim();
+    const legacy = parts.map((p) => p.text ?? "").join("").trim();
+    return legacy;
   } catch {
     return "";
   }
@@ -86,6 +117,53 @@ function parseOpenAIResponse(data: unknown): string {
   } catch {
     return "";
   }
+}
+
+const GEMINI_MODELS_FALLBACK = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-2.5-flash"];
+
+async function callGeminiInteractions(
+  apiKey: string,
+  system: string,
+  messages: ChatTurn[]
+): Promise<{ answer: string; model: string } | null> {
+  const preferred = process.env.LLM_MODEL?.trim();
+  const models = Array.from(new Set([preferred, ...GEMINI_MODELS_FALLBACK].filter(Boolean) as string[]));
+
+  const payload = {
+    system_instruction: system,
+    input: messages.map((m) => ({
+      type: m.role === "assistant" ? "model_output" : "user_input",
+      content: [{ type: "text", text: m.content }],
+    })),
+    generation_config: { temperature: 0.5, max_output_tokens: 900 },
+    store: false,
+  };
+
+  for (const model of models) {
+    try {
+      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+          "Api-Revision": "2026-05-20",
+        },
+        body: JSON.stringify({ model, ...payload }),
+      });
+      if (res.ok) {
+        const answer = parseInteractionText(await res.json());
+        if (answer) return { answer, model };
+      } else {
+        const errText = await res.text();
+        console.error("Gemini Interactions API error", model, res.status, errText.slice(0, 400));
+        // Invalid / unauthorised key won't succeed on another model.
+        if (res.status === 400 || res.status === 401 || res.status === 403) break;
+      }
+    } catch (err) {
+      console.error("Gemini request failed", model, err);
+    }
+  }
+  return null;
 }
 
 export async function POST(req: NextRequest) {
@@ -120,34 +198,13 @@ export async function POST(req: NextRequest) {
 
   try {
     if (geminiKey) {
-      const model = process.env.LLM_MODEL || "gemini-2.0-flash";
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-        model
-      )}:generateContent?key=${encodeURIComponent(geminiKey)}`;
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: system }] },
-          contents: messages.map((m) => ({
-            role: m.role === "assistant" ? "model" : "user",
-            parts: [{ text: m.content }],
-          })),
-          generationConfig: {
-            temperature: 0.5,
-            topP: 0.9,
-            maxOutputTokens: 900,
-          },
-        }),
-      });
-      if (res.ok) {
-        const answer = parseGeminiResponse(await res.json());
-        if (answer) {
-          return NextResponse.json({ answer, provider: "gemini", model });
-        }
-      } else {
-        const errText = await res.text();
-        console.error("Gemini API error", res.status, errText.slice(0, 400));
+      const result = await callGeminiInteractions(geminiKey, system, messages);
+      if (result) {
+        return NextResponse.json({
+          answer: result.answer,
+          provider: "gemini",
+          model: result.model,
+        });
       }
     }
 
@@ -177,7 +234,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    return NextResponse.json({ error: "LLM_NOT_CONFIGURED" }, { status: 503 });
+    return NextResponse.json({ error: "LLM_NOT_CONFIGURED_OR_FAILED" }, { status: 503 });
   } catch (error) {
     console.error("Chat route error", error);
     return NextResponse.json({ error: "LLM_REQUEST_FAILED" }, { status: 502 });

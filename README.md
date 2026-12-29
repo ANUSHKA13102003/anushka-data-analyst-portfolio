@@ -41,6 +41,8 @@ LLM_MODEL=
 
 Without a key the `/api/chat` route returns 503 and the client falls back to the local knowledge base seamlessly.
 
+Gemini calls use the Interactions API (`POST https://generativelanguage.googleapis.com/v1beta/interactions`, default model `gemini-4-hydrogen`, overridable with `LLM_MODEL`). The API key stays server-side only.
+
 ---
 
 ## Project Structure
