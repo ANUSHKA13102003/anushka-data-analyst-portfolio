@@ -3,7 +3,7 @@
 > *"I check the number before you trust it."*
 
 An editorial, recruiter-focused Data Analytics portfolio built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **Recharts** — showcasing verified SQL, Python, Power BI, DAX, and applied AI document-intelligence case studies sourced directly from Anushka's public GitHub repositories and resume.
-
+🌐 [View my portfolio](https://anushka-data-analyst-portfolio.vercel.app/)
 ---
 
 ## Featured Case Studies
