@@ -11,8 +11,8 @@ export function CredentialsSection() {
             <span className="h-1.5 w-1.5 rounded-full bg-cobalt" />
             Certifications & Achievements
           </span>
-          <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            Verified <span className="text-gradient">Credentials</span>
+          <h2 className="text-gradient mt-5 font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+            Verified <span>Credentials</span>
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
             Certifications and recognition taken directly from the resume.

@@ -43,10 +43,10 @@ export function HeroSection() {
           <motion.h1
             initial={false}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-4 font-display text-[2.45rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[4.15rem]"
+            className="text-gradient mt-4 font-display text-[2.45rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-[4.15rem]"
           >
             I check the number before you{" "}
-            <span className="text-gradient">trust it.</span>
+            <span>trust it.</span>
           </motion.h1>
 
           <p className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-ink-muted sm:text-lg">

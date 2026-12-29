@@ -93,30 +93,61 @@ export function AskAnushka() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const submitQuestion = (questionText: string) => {
+  const submitQuestion = async (questionText: string) => {
     const trimmed = questionText.trim();
     if (!trimmed) return;
-    const response = queryKnowledgeBase(trimmed, currentProjectSlug);
+    const fallback = queryKnowledgeBase(trimmed, currentProjectSlug);
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}-${Math.random()}`,
       role: "user",
       text: trimmed,
     };
-    const botMsg: ChatMessage = {
-      id: `a-${Date.now()}-${Math.random()}`,
-      role: "assistant",
-      text: response.answer,
-      bullets: response.bullets,
-      links: response.links,
-      followUps: response.followUps,
-    };
+    const history = messages
+      .filter((m) => m.id !== "welcome")
+      .map((m) => ({ role: m.role, content: m.text }));
+
     setMessages((prev) => [...prev, userMsg]);
     setInput("");
     setThinking(true);
+
+    let botMsg: ChatMessage = {
+      id: `a-${Date.now()}-${Math.random()}`,
+      role: "assistant",
+      text: fallback.answer,
+      bullets: fallback.bullets,
+      links: fallback.links,
+      followUps: fallback.followUps,
+    };
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: [...history, { role: "user", content: trimmed }],
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { answer?: string };
+        if (data.answer && data.answer.trim()) {
+          botMsg = {
+            id: `a-${Date.now()}-${Math.random()}`,
+            role: "assistant",
+            text: data.answer.trim(),
+            links: fallback.links,
+            followUps: fallback.followUps,
+          };
+        }
+      }
+    } catch {
+      // Network failure: fall back to the deterministic portfolio knowledge base.
+    }
+
+    const delay = Math.max(0, 260 - 0);
     window.setTimeout(() => {
       setMessages((prev) => [...prev, botMsg]);
       setThinking(false);
-    }, 380);
+    }, delay);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -187,7 +218,7 @@ export function AskAnushka() {
                     </h2>
                   </div>
                   <p className="mt-1 text-[11px] leading-snug text-ink-soft">
-                    Deterministic client-side assistant · No API key or LLM guesses
+                    AI portfolio assistant · answers from verified project data
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -241,7 +272,7 @@ export function AskAnushka() {
                           : "max-w-[95%] rounded-bl-sm border border-line bg-ivory text-ink"
                       }`}
                     >
-                      <p>{msg.text}</p>
+                      <p className="whitespace-pre-line">{msg.text}</p>
                       {msg.bullets && msg.bullets.length > 0 && (
                         <ul className="mt-2.5 space-y-1.5 border-t border-line pt-2.5 text-[13px] text-ink-muted">
                           {msg.bullets.map((b, i) => (
@@ -307,6 +338,20 @@ export function AskAnushka() {
                     <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cobalt" />
                   </div>
                 )}
+                {messages.length === 1 && !thinking && (
+                  <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2">
+                    {suggestedPrompts.slice(0, 4).map((q) => (
+                      <button
+                        key={`starter-${q}`}
+                        type="button"
+                        onClick={() => submitQuestion(q)}
+                        className="rounded-xl border border-line-strong bg-paper/60 px-3.5 py-2.5 text-left font-sans text-xs leading-snug text-ink-muted transition-colors hover:border-cobalt/50 hover:text-ink"
+                      >
+                        {q}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <div ref={endRef} />
               </div>
 
@@ -327,7 +372,8 @@ export function AskAnushka() {
                 <button
                   type="submit"
                   aria-label="Send question"
-                  className="gradient-button flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white"
+                  disabled={thinking}
+                  className="gradient-button flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white transition-opacity disabled:opacity-50"
                 >
                   <Send className="h-4 w-4" />
                 </button>

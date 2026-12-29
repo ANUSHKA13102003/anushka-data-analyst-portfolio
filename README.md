@@ -21,11 +21,25 @@ An editorial, recruiter-focused Data Analytics portfolio built with **Next.js Ap
 ## Tech Stack
 
 - **Framework:** Next.js 15 (App Router), React 19, TypeScript
-- **Styling:** Tailwind CSS 3 (`Editorial Intelligence` palette: Warm Ivory `#F8F7F2`, Midnight Ink `#171B2B`, Cobalt `#3657E8`, Coral `#F07862`, Muted Teal `#5D938B`, Warm Amber `#E4AA53`)
-- **Typography:** Playfair Display, Space Grotesk, DM Sans (`next/font/google`)
+- **Styling:** Tailwind CSS 3 (dark midnight-navy theme `#050816` with blue/purple gradient accents, glass cards and animated background)
+- **Typography:** Space Grotesk, DM Sans (`next/font/google`)
 - **Motion & UI:** Framer Motion (`reducedMotion="user"`), Lucide icons
 - **Charts:** Recharts (real verified data points only)
-- **Assistant:** Client-side deterministic TypeScript knowledge base (`Ask Anushka`) — zero mandatory API key, zero paid backend, zero hallucination risk
+- **Assistant:** `Ask Anushka` calls a serverless route (`/api/chat`) that talks to an LLM (Gemini or OpenAI) grounded in the verified portfolio data, with automatic fallback to the built-in deterministic knowledge base when no API key is configured
+
+### Chatbot environment variables
+
+Add one of these to `.env.local` (or the Vercel project settings):
+
+```bash
+GEMINI_API_KEY=your_gemini_key   # recommended (Google AI Studio)
+# or
+OPENAI_API_KEY=your_openai_key
+# optional model override
+LLM_MODEL=
+```
+
+Without a key the `/api/chat` route returns 503 and the client falls back to the local knowledge base seamlessly.
 
 ---
 

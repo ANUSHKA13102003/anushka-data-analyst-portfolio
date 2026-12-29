@@ -53,8 +53,8 @@ export function FeaturedProjectsSection() {
             <span className="h-1.5 w-1.5 rounded-full bg-cobalt" />
             Featured work
           </span>
-          <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            Selected <span className="text-gradient">Analytics & AI Projects</span>
+          <h2 className="text-gradient mt-5 font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+            Selected <span>Analytics & AI Projects</span>
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
             Five repos documented end-to-end — business problem, verified numbers, honest limits.

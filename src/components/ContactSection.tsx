@@ -40,9 +40,9 @@ export function ContactSection() {
                   <Mail className="h-3.5 w-3.5 text-cobalt" />
                   Get in touch
                 </span>
-                <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl lg:text-[2.9rem]">
+                <h2 className="text-gradient mt-5 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[2.9rem]">
                   Let&apos;s build something{" "}
-                  <span className="text-gradient">meaningful together.</span>
+                  <span>meaningful together.</span>
                 </h2>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-muted">
                   {PROFILE.contact.copy}

@@ -12,9 +12,9 @@ export function AboutSection() {
               <span className="h-1.5 w-1.5 rounded-full bg-cobalt" />
               About Me
             </span>
-            <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl lg:text-[2.9rem]">
+            <h2 className="text-gradient mt-5 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[2.9rem]">
               Analytical thinking meets{" "}
-              <span className="text-gradient">careful investigation.</span>
+              <span>careful investigation.</span>
             </h2>
 
             <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-muted">
